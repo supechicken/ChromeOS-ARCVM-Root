@@ -16,6 +16,10 @@ KSU_VER='v1.0.5'
 KERNEL_VER='5.10.230'
 ARCH="$(arch)"
 
+if [[ "$ARCH" =~ "aarch64" ]];then
+  ARCH='arm64'
+fi
+
 # prevent conflict between system libraries and Chromebrew libraries
 unset LD_LIBRARY_PATH
 export PATH=/bin:/sbin:/usr/bin:/usr/sbin
